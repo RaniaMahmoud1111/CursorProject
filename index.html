@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FreshMart — fresh groceries delivered fast. A simple single-page eCommerce demo (HTML/CSS/JS)."
+    />
+    <title>FreshMart | Fresh Groceries Delivered Fast</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a class="logo" href="#" data-nav="home" aria-label="FreshMart Home">
+          <span class="logo__mark" aria-hidden="true">Fresh</span><span class="logo__accent">Mart</span>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav__link is-active" href="#" data-nav="home">Home</a>
+          <a class="nav__link" href="#" data-nav="products">Products</a>
+          <a class="nav__link" href="#" data-nav="cart">Cart</a>
+        </nav>
+
+        <button class="cartButton" type="button" data-nav="cart" aria-label="Open cart">
+          <svg class="cartButton__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6h17l-2 9H8L6 6Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M6 6 5 3H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="9" cy="20" r="1.6" fill="currentColor" />
+            <circle cx="19" cy="20" r="1.6" fill="currentColor" />
+          </svg>
+          <span class="cartButton__badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main" id="app">
+      <!-- Home -->
+      <section class="section is-active" id="home" aria-label="Home">
+        <div class="container">
+          <div class="hero">
+            <div class="hero__content">
+              <p class="pill" aria-label="Value proposition">Fresh picks. Fair prices. Fast delivery.</p>
+              <h1 class="hero__title">
+                Fresh groceries,<br />
+                delivered <span class="gradientText">fast</span>.
+              </h1>
+              <p class="hero__subtitle">
+                Shop everyday essentials from fruits and vegetables to dairy and pantry staples.
+                Everything is neatly packed and delivered to your door.
+              </p>
+              <div class="hero__actions">
+                <button class="btn btn--primary" type="button" data-nav="products">Start Shopping</button>
+                <button class="btn btn--ghost" type="button" data-nav="cart">View Cart</button>
+              </div>
+              <dl class="hero__stats" aria-label="Highlights">
+                <div class="stat">
+                  <dt class="stat__label">Products</dt>
+                  <dd class="stat__value">500+</dd>
+                </div>
+                <div class="stat">
+                  <dt class="stat__label">Delivery</dt>
+                  <dd class="stat__value">&lt; 60 min</dd>
+                </div>
+                <div class="stat">
+                  <dt class="stat__label">Support</dt>
+                  <dd class="stat__value">24/7</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero__visual" aria-hidden="true">
+              <div class="heroCard">
+                <div class="heroCard__img">
+                  <!-- Decorative mini-grid of “products” -->
+                  <div class="miniGrid">
+                    <span class="miniGrid__item">🥬</span>
+                    <span class="miniGrid__item">🍓</span>
+                    <span class="miniGrid__item">🥖</span>
+                    <span class="miniGrid__item">🧀</span>
+                    <span class="miniGrid__item">🍋</span>
+                    <span class="miniGrid__item">🥛</span>
+                  </div>
+                </div>
+                <div class="heroCard__meta">
+                  <p class="heroCard__title">Today’s Fresh Picks</p>
+                  <p class="heroCard__sub">Handpicked, packed, delivered.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="section" id="products" aria-label="Products">
+        <div class="container">
+          <header class="sectionHeader">
+            <h2 class="sectionHeader__title">Products</h2>
+            <p class="sectionHeader__subtitle">A curated selection of supermarket essentials</p>
+          </header>
+
+          <div class="toolbar" aria-label="Product tools">
+            <label class="search" aria-label="Search products">
+              <span class="search__icon" aria-hidden="true">⌕</span>
+              <input id="searchInput" class="search__input" type="search" placeholder="Search: apples, milk, bread…" />
+            </label>
+          </div>
+
+          <div class="productsGrid" id="productsGrid" aria-live="polite">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart -->
+      <section class="section" id="cart" aria-label="Cart">
+        <div class="container">
+          <header class="sectionHeader sectionHeader--left">
+            <div>
+              <h2 class="sectionHeader__title">Your Cart</h2>
+              <p class="sectionHeader__subtitle" id="cartSubtitle">Review your items before checkout</p>
+            </div>
+          </header>
+
+          <div class="cartLayout">
+            <div class="cartPanel" aria-label="Cart items">
+              <div class="emptyState" id="emptyCart" hidden>
+                <div class="emptyState__icon" aria-hidden="true">🛒</div>
+                <h3 class="emptyState__title">Your cart is empty</h3>
+                <p class="emptyState__text">Add items from Products to get started.</p>
+                <button class="btn btn--primary" type="button" data-nav="products">Browse Products</button>
+              </div>
+
+              <div class="cartItems" id="cartItems">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <aside class="summary" aria-label="Order summary">
+              <h3 class="summary__title">Order Summary</h3>
+              <div class="summary__rows">
+                <div class="summaryRow">
+                  <span class="summaryRow__label">Items</span>
+                  <span class="summaryRow__value" id="totalItems">0</span>
+                </div>
+                <div class="summaryRow">
+                  <span class="summaryRow__label">Subtotal</span>
+                  <span class="summaryRow__value" id="subtotalPrice">$0.00</span>
+                </div>
+                <div class="summaryRow summaryRow--total">
+                  <span class="summaryRow__label">Total</span>
+                  <span class="summaryRow__value" id="totalPrice">$0.00</span>
+                </div>
+              </div>
+
+              <button class="btn btn--primary btn--block" id="checkoutBtn" type="button">Checkout</button>
+              <button class="btn btn--dangerGhost btn--block" id="clearCartBtn" type="button">Clear cart</button>
+              <p class="summary__hint" id="summaryHint">No payment required — this is a demo checkout.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__copy">&copy; 2026 FreshMart. Fresh groceries, every day.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
